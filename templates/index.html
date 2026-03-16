@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dental Caries Detection</title>
+</head>
+
+<body style="text-align:center;font-family:Arial">
+
+<h1>Dental Caries Detection using AI</h1>
+
+<h3>Upload a tooth image to detect cavity</h3>
+
+<form method="POST" enctype="multipart/form-data">
+<input type="file" name="image" required>
+<br><br>
+<button type="submit">Predict</button>
+</form>
+
+{% if img_path %}
+<br>
+<img src="{{ img_path }}" width="250">
+{% endif %}
+
+{% if prediction %}
+<h2>{{ prediction }}</h2>
+{% endif %}
+
+</body>
+</html>
